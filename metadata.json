@@ -1,0 +1,8 @@
+{
+  "name": "EduVarse LMS",
+  "description": "A comprehensive, AI-powered Learning Management System featuring role-based access, course management, video streaming, analytics, and interactive learning tools.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
