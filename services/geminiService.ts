@@ -1,21 +1,21 @@
 import { GoogleGenAI, Type } from "@google/genai";
 
-// Safely access environment variables
-// We cast import.meta to any to avoid TypeScript strict checks on 'env' if types aren't fully loaded
-// We use optional chaining (?.) to prevent crashing if 'env' is undefined
+// Standard Vite Environment Variable Access
+// Safely access env to prevent runtime crashes if import.meta.env is undefined
+// We assume Netlify/Vite will inject this, but safety first.
 const apiKey = (import.meta as any).env?.VITE_API_KEY || '';
 
 const ai = new GoogleGenAI({ apiKey });
 
 export const generateStudyPlan = async (topic: string, goal: string, duration: string) => {
   if (!apiKey) {
-    console.error("API Key is missing. Please check your Vercel Environment Variables.");
-    return "Error: API Key is missing. Please configure VITE_API_KEY in Vercel.";
+    console.error("API Key is missing. Please check your Netlify Environment Variables.");
+    return "Error: API Key is missing. Please configure VITE_API_KEY.";
   }
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-2.0-flash-exp', // Use a fast, capable model
+      model: 'gemini-2.0-flash-exp', // Using a fast model
       contents: `Create a structured study plan for learning "${topic}". 
       Goal: ${goal}. 
       Duration available: ${duration}.
